@@ -32,7 +32,7 @@ function updateTime() {
     requestAnimationFrame(updateTime);
 }
 
-if (new Date().getDay() == 6 || new Date().getDay() == 7) {
+if (new Date().getDay() == 7 || new Date().getDay() == 0) {
     document.getElementById("time").textContent = "Enjoy your weekend!";
     document.getElementById("periodDisplay").textContent = "";
 }
