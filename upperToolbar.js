@@ -34,7 +34,7 @@ function updateTime() {
 
 if (new Date().getDay() == 7 || new Date().getDay() == 0) {
     document.getElementById("time").textContent = "Enjoy your weekend!";
-    document.getElementById("periodDisplay").textContent = "";
+    document.getElementById("periodDisplay").style.display = "none";
 }
 else {
     requestAnimationFrame(updateTime);

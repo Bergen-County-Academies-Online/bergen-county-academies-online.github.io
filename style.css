@@ -16,6 +16,22 @@ h1 {
     padding-left: 1rem;
     border-radius: 40px;
     font-weight: bold;
+    align-items: center;
+}
+#toolbarContainer button {
+    font-weight: bold;
+    background-color: lightblue;
+    border-radius: 40px;
+    border: black;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    text-align: center;
+    cursor: help;
+    height: 46px;
+}
+#toolbarContainer:hover button {
+    background-color: #776322;
+    color: white;
 }
 #shortcutsContainer {
     display: grid;
