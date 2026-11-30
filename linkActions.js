@@ -19,7 +19,7 @@ function createShortcut(name, URL) {
 }
 
 const SHORTCUT_NAMES = ["Schoology", "PowerSchool", "Class Cancellation", "TurnItIn", "DeltaMath", "CodingBat", "Councelor Bookings", "NHS Tutoring", "Senior Privilege", "Transcripts", "Clubs"];
-const SHORTCUT_LINK_PREFIXES = ["sc", "ps", "cc", "tii", "dm", "cob", "cb", "nhst", "sp", "tr", "cl"];
+const SHORTCUT_LINK_PREFIXES = ["s", "ps", "cc", "tii", "dm", "cob", "cb", "nhst", "sp", "t", "c"];
 
 for (let i = 0; i < SHORTCUT_NAMES.length; i++) {
     createShortcut(SHORTCUT_NAMES[i], "https://" + SHORTCUT_LINK_PREFIXES[i] + ".bergencountyacademies.com");
