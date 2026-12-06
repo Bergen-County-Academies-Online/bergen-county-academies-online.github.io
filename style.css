@@ -29,7 +29,7 @@ h1 {
     cursor: help;
     height: 46px;
 }
-#toolbarContainer:hover button {
+#toolbarContainer button:hover {
     background-color: #776322;
     color: white;
 }
@@ -56,6 +56,19 @@ h1 {
         color: black;
     }
 }
+
 a {
     color: #D6AD25;
 }
+
+#periodDisplay {
+    position: fixed;
+    background-color: white;
+    width: fit-content;
+    border: 4px solid;
+    padding: 5px;
+}
+.periodDisplayHidden {
+    display: none;
+}
+

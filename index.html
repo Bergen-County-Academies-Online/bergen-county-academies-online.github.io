@@ -12,11 +12,16 @@
 <body>
     <div id="toolbarContainer">
         <p id="time"></p>
-        <button id="periodDisplay" title="View periods and times"></button>
+        <button id="togglePeriodDisplay" title="View periods and times" onclick="onOffPeriodDisplay()"></button>
+    </div>
+    <div id="periodDisplay" class="periodDisplayHidden">
+        <h3>Periods</h3>
+        <table id="periodTable"></table>
     </div>
     <h1>Welcome to BCA Online!</h1>
     <div id="shortcutsContainer"></div>
 </body>
 <script src="linkActions.js"></script>
 <script src="upperToolbar.js"></script>
+<script src="periodDisplay.js"></script>
 </html>
