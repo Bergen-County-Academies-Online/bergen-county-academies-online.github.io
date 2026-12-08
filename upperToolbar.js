@@ -48,6 +48,24 @@ function createCol(text, row) {
     row.appendChild(column);
 }
 
+
+function createTable(row) {
+    let rowEl = document.createElement("tr");
+    if (row == 0) {
+        createCol("Period 1", rowEl)
+    }
+    else if (row == 1) {
+        createCol("IGS", rowEl)
+    }
+    else {
+        createCol("Period " + row, rowEl);
+    }
+    createCol(periodTimesFormatted[row * 2], rowEl)
+    
+    document.getElementById("periodTable").appendChild(rowEl);
+}
+
+
 function updateTime() {
     let currentFullDate =  new Date();
     if (currentFullDate.getSeconds() > previousSecond) {
@@ -55,48 +73,48 @@ function updateTime() {
 
         var currentPeriod = 0;
 
-        for (let row = 0, doneSearch = false;
-            row < PERIOD_TIMES.length && (firstTime || !doneSearch);
-            row++) {
-            var periodDisplayText = "Period " + row;
-            if (firstTime) {
-                let rowEl = document.createElement("tr");
-                if (row == 0) {
-                    createCol("Period 1", rowEl)
+        if ((dateToSeconds(currentFullDate) > PERIOD_TIMES[0][0]) || 
+           (dateToSeconds(currentFullDate) < PERIOD_TIMES[PERIOD_TIMES.length - 1][1])) {
+            for (let row = 0, doneSearch = false;
+                row < PERIOD_TIMES.length && (firstTime || !doneSearch);
+                row++) {
+                var periodDisplayText = "Period " + row;
+                if (firstTime) {
+                    createTable(row);
                 }
-                else if (row == 1) {
-                    createCol("IGS", rowEl)
+                console.log("DTM " + dateToSeconds(currentFullDate))
+                console.log("Period1 " + PERIOD_TIMES[row][0])
+                console.log("Period2 " + PERIOD_TIMES[row][1])
+                document.getElementsByTagName("tr")[row].style.backgroundColor = "white";
+                if (dateToSeconds(currentFullDate) >= PERIOD_TIMES[row][0] && 
+                    dateToSeconds(currentFullDate) <= PERIOD_TIMES[row][1]) {
+                        currentPeriod = row + 1;
+                        document.getElementById("togglePeriodDisplay").textContent = periodDisplayText;
+                        document.getElementsByTagName("tr")[row].style.backgroundColor = "lightgray";
+                        console.log(periodDisplayText)
+                        doneSearch = true;
                 }
-                else {
-                    createCol(periodDisplayText, rowEl);
+                if (doneSearch == false) {
+                    document.getElementById("togglePeriodDisplay").textContent = "Walk, walk, run to next period!";
                 }
-                createCol(periodTimesFormatted[row * 2], rowEl)
-                
-                document.getElementById("periodTable").appendChild(rowEl);
             }
-            console.log("DTM " + dateToSeconds(currentFullDate))
-            console.log("Period1 " + PERIOD_TIMES[row][0])
-            console.log("Period2 " + PERIOD_TIMES[row][1])
-            document.getElementsByTagName("tr")[row].style.backgroundColor = "white";
-            if (dateToSeconds(currentFullDate) >= PERIOD_TIMES[row][0] && 
-                dateToSeconds(currentFullDate) <= PERIOD_TIMES[row][1]) {
-                    currentPeriod = row + 1;
-                    document.getElementById("togglePeriodDisplay").textContent = periodDisplayText;
-                    document.getElementsByTagName("tr")[row].style.backgroundColor = "lightgray";
-                    console.log(periodDisplayText)
-                    doneSearch = true;
-            }
-        }
-        firstTime = false;
+            firstTime = false;
 
-        if (currentPeriod == 0) {
-            document.getElementById("togglePeriodDisplay").textContent = "After-hours lock in!";
+
+            if (currentPeriod == 2) {
+                document.getElementById("togglePeriodDisplay").textContent = "IGS";
+            }
         }
-        else if (currentPeriod == 2) {
-            document.getElementById("togglePeriodDisplay").textContent = "IGS";
+        else {
+            for(let i=0; firstTime == true && i < PERIOD_TIMES.length; i++) {
+                createTable(i)
+            }
+            firstTime = false;
+            document.getElementById("togglePeriodDisplay").textContent = "After-hours lock-in!";
+            requestAnimationFrame(updateTime);
         }
+        previousSecond = currentFullDate.getSeconds();
     }
-    previousSecond = currentFullDate.getSeconds();
     requestAnimationFrame(updateTime);
 }
 
