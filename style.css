@@ -57,7 +57,7 @@ h1 {
     }
 }
 
-a {
+.shortcut a {
     color: #D6AD25;
 }
 
@@ -72,3 +72,6 @@ a {
     display: none;
 }
 
+footer {
+    text-align: center;
+}
